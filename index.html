@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial · MHR Escola de Música × High Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1218;
+    --bg-2:#0d1922;
+    --panel:#101f2a;
+    --panel-2:#13242f;
+    --ink:#eaf2f6;
+    --muted:#8ba3b0;
+    --line:rgba(255,255,255,.08);
+    --pink:#ff2e8b;
+    --magenta:#c026d3;
+    --purple:#7c3aed;
+    --orange:#ff7a18;
+    --amber:#ffb020;
+    --grad:linear-gradient(115deg,#ff2e8b 0%,#c026d3 32%,#7c3aed 55%,#ff7a18 100%);
+    --grad-soft:linear-gradient(115deg,rgba(255,46,139,.15),rgba(124,58,237,.12),rgba(255,122,24,.15));
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Sora',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ambient background */
+  .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .ambient::before,.ambient::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.32;
+  }
+  .ambient::before{width:620px;height:620px;background:radial-gradient(circle,var(--magenta),transparent 65%);top:-180px;left:-160px}
+  .ambient::after{width:680px;height:680px;background:radial-gradient(circle,var(--orange),transparent 65%);bottom:-240px;right:-200px}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* TOP BAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 0 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(255,46,139,.7)}
+  .brand small{display:block;font-weight:400;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .tag-x{font-family:'Fraunces',serif;font-style:italic;color:var(--muted);font-size:14px}
+
+  /* HERO */
+  .hero{padding:86px 0 70px;text-align:center;position:relative}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:100px;padding:9px 18px;margin-bottom:34px;
+    background:rgba(255,255,255,.02);backdrop-filter:blur(6px);
+  }
+  .kicker b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.01em;margin-bottom:26px;
+  }
+  .hero h1 .em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(16px,1.9vw,19px);font-weight:300}
+  .hero .meta{margin-top:38px;display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
+  .hero .meta div{text-align:center}
+  .hero .meta b{display:block;font-family:'Fraunces',serif;font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .meta span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  .gradline{height:1px;width:100%;background:var(--grad);opacity:.5;margin:8px 0 0;border-radius:2px}
+
+  /* SECTION HEADERS */
+  .sec{padding:72px 0}
+  .sec-label{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .sec-label::before{content:"";width:28px;height:2px;background:var(--grad);border-radius:2px}
+  .sec h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.01em;max-width:760px}
+  .sec h2 .em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec .lede{color:var(--muted);max-width:640px;margin-top:18px;font-weight:300;font-size:17px}
+
+  /* DIAGNOSIS GRID */
+  .diag{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+  .diag .card{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:20px;padding:28px 24px;position:relative;overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s;
+  }
+  .diag .card:hover{transform:translateY(-6px);border-color:rgba(255,122,24,.35)}
+  .diag .card .num{font-family:'Fraunces',serif;font-size:15px;color:var(--orange);opacity:.7;margin-bottom:14px}
+  .diag .card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+  .diag .card p{color:var(--muted);font-size:14.5px;font-weight:300}
+
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px;align-items:stretch}
+  .plan{
+    position:relative;border-radius:26px;padding:40px 34px;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .plan:hover{transform:translateY(-8px)}
+  .plan.featured{
+    border:1px solid transparent;
+    background:
+      linear-gradient(180deg,var(--panel-2),var(--bg-2)) padding-box,
+      var(--grad) border-box;
+    box-shadow:0 30px 80px -30px rgba(192,38,211,.5);
+  }
+  .plan .ribbon{
+    position:absolute;top:-13px;left:34px;background:var(--grad);color:#fff;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+    padding:7px 16px;border-radius:100px;box-shadow:0 8px 20px -6px rgba(255,46,139,.6);
+  }
+  .plan .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .plan h3{font-family:'Fraunces',serif;font-size:26px;font-weight:600;margin-bottom:6px;line-height:1.2}
+  .plan .sub{color:var(--muted);font-size:14.5px;font-weight:300;min-height:44px}
+
+  .price{margin:26px 0 6px;display:flex;align-items:flex-end;gap:8px}
+  .price .cur{font-size:18px;color:var(--muted);margin-bottom:9px}
+  .price .val{font-family:'Fraunces',serif;font-size:54px;line-height:1;font-weight:600}
+  .plan.featured .price .val{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .price .per{color:var(--muted);font-size:14px;margin-bottom:9px}
+  .price-note{font-size:13px;color:var(--amber);margin-bottom:24px;font-weight:300}
+  .price-note.placeholder{color:var(--muted);opacity:.6}
+
+  .feat{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:6px;flex:1}
+  .feat li{display:flex;gap:12px;font-size:15px;color:#cdddE4;font-weight:300;align-items:flex-start}
+  .feat li svg{flex-shrink:0;margin-top:3px}
+  .feat li b{font-weight:600;color:var(--ink)}
+
+  .plan .cta{
+    margin-top:30px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 24px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none;
+    border:1px solid var(--line);color:var(--ink);transition:all .3s;background:rgba(255,255,255,.03);
+  }
+  .plan .cta:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)}
+  .plan.featured .cta{background:var(--grad);border:none;color:#fff;box-shadow:0 14px 36px -12px rgba(255,46,139,.6)}
+  .plan.featured .cta:hover{filter:brightness(1.08);transform:translateY(-2px)}
+
+  /* COMPARISON STRIP */
+  .compare{margin-top:54px;background:var(--grad-soft);border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .compare .col h4{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:10px}
+  .compare .col h4 .pill{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(255,255,255,.08);color:var(--muted);font-weight:600}
+  .compare .col p{color:var(--muted);font-size:14.5px;font-weight:300}
+  .compare .col p b{color:var(--ink);font-weight:600}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+  .step{position:relative;padding-top:22px}
+  .step .n{font-family:'Fraunces',serif;font-size:13px;color:var(--orange);margin-bottom:12px;display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:100px}
+  .step h4{font-size:16px;font-weight:600;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14px;font-weight:300}
+  .step::before{content:"";position:absolute;top:0;left:0;width:46px;height:2px;background:var(--grad);border-radius:2px}
+
+  /* CTA FINAL */
+  .final{margin:40px 0 30px;text-align:center;padding:64px 40px;border-radius:28px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--panel-2),var(--bg-2));border:1px solid var(--line)}
+  .final::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.08}
+  .final > *{position:relative;z-index:1}
+  .final h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,4.2vw,46px);line-height:1.1;margin-bottom:18px}
+  .final h2 .em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .final p{color:var(--muted);max-width:520px;margin:0 auto 32px;font-weight:300}
+  .btn-main{display:inline-flex;align-items:center;gap:12px;background:var(--grad);color:#fff;font-weight:700;font-size:16px;
+    padding:18px 38px;border-radius:16px;text-decoration:none;box-shadow:0 18px 44px -14px rgba(255,46,139,.65);transition:all .3s}
+  .btn-main:hover{transform:translateY(-3px);filter:brightness(1.08)}
+
+  footer{text-align:center;padding:30px 0 50px;color:var(--muted);font-size:13px;font-weight:300}
+  footer .gradline{margin-bottom:26px}
+  footer b{color:var(--ink);font-weight:600}
+
+  /* reveal anim */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .diag{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr;gap:24px}
+    .steps{grid-template-columns:1fr 1fr}
+    .hero{padding:60px 0 50px}
+  }
+  @media(max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .hero .meta{gap:22px}
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<div class="wrap">
+
+  <!-- TOP -->
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>HIGH MEDIA<small>Performance &amp; Vendas</small></span>
+    </div>
+    <span class="tag-x">proposta para a MHR Escola de Música</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="kicker">Proposta Comercial · <b>2026</b></span>
+    <h1>Mais alunos.<br>Menos esforço pra <span class="em">vender.</span></h1>
+    <p>Um sistema de aquisição que leva pessoas certas até a MHR e transforma cada contato em matrícula — com tráfego pago e um CRM que não deixa nenhum lead esfriar.</p>
+    <div class="meta">
+      <div><b>+8</b><span>anos de MHR</span></div>
+      <div><b>8.8k</b><span>seguidores</span></div>
+      <div><b>3</b><span>unidades · NV · Centro · Borba</span></div>
+    </div>
+    <div class="gradline reveal"></div>
+  </header>
+
+  <!-- DIAGNÓSTICO -->
+  <section class="sec">
+    <div class="sec-label reveal">O cenário</div>
+    <h2 class="reveal">A MHR já tem o que muita escola sonha: <span class="em">reputação e audiência.</span> Falta um motor que vire isso em matrícula.</h2>
+    <p class="lede reveal">Mais de 8 anos formando talentos, três unidades e quase 9 mil seguidores. O próximo passo não é aparecer mais — é capturar, organizar e converter quem já demonstra interesse. É exatamente aí que a High Media entra.</p>
+
+    <div class="diag">
+      <div class="card reveal">
+        <div class="num">01</div>
+        <h3>Leads que se perdem</h3>
+        <p>Interessados chamam no direct, pedem valor e somem. Sem um processo, a aula experimental nunca é agendada.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">02</div>
+        <h3>Alcance sem direção</h3>
+        <p>Postagens orgânicas trazem curtidas, mas não necessariamente quem mora perto e quer realmente estudar música.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">03</div>
+        <h3>Vendas no improviso</h3>
+        <p>Sem acompanhamento de funil, fica impossível saber quanto custa cada aluno e onde melhorar a conversão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="sec" id="planos">
+    <div class="sec-label reveal">As opções</div>
+    <h2 class="reveal">Duas formas de trabalhar juntos. <span class="em">Você escolhe o nível de envolvimento.</span></h2>
+    <p class="lede reveal">A diferença é simples: no Plano Performance, a High Media cuida do CRM com você o tempo todo. No Plano Estrutura, montamos tudo, treinamos sua equipe e a escola assume o volante.</p>
+
+    <div class="plans">
+
+      <!-- PLANO 1 -->
+      <div class="plan featured reveal">
+        <span class="ribbon">Recomendado · maior resultado</span>
+        <div class="eyebrow">Plano Performance</div>
+        <h3>Tráfego Pago + CRM Assessorado</h3>
+        <div class="sub">Atraímos os leads e cuidamos do funil de vendas com você, mês a mês.</div>
+
+        <div class="price">
+          <span class="cur">R$</span>
+          <span class="val">1.800</span>
+          <span class="per">/mês</span>
+        </div>
+        <div class="price-note">Investimento mensal · sem taxa de implementação</div>
+
+        <ul class="feat">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="url(#g1)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#ff2e8b"/><stop offset="1" stop-color="#ff7a18"/></linearGradient></defs></svg><span><b>Gestão de tráfego pago</b> no Instagram e Facebook focada nas regiões da MHR (Cidade Nova, Centro e Borba).</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="url(#g1)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRM implementado e operado pela High Media</b> — cada lead entra, é etiquetado e acompanhado.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="url(#g1)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Assessoria de vendas contínua:</b> roteiros de abordagem, follow-up e otimização de conversão todo mês.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="url(#g1)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Relatórios de desempenho e custo por aluno matriculado.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="url(#g1)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acompanhamento direto com o time da escola.</span></li>
+        </ul>
+
+        <a class="cta" href="https://wa.me/353831843036?text=Ol%C3%A1%20High%20Media!%20Tenho%20interesse%20no%20*Plano%20Performance*%20(Tr%C3%A1fego%20Pago%20%2B%20CRM%20Assessorado%20%E2%80%93%20R%24%201.800%2Fm%C3%AAs)%20para%20a%20MHR.%20Podemos%20conversar%3F" target="_blank" rel="noopener">Quero o Plano Performance →</a>
+      </div>
+
+      <!-- PLANO 2 -->
+      <div class="plan reveal">
+        <div class="eyebrow">Plano Estrutura</div>
+        <h3>CRM · Assessoria de Vendas</h3>
+        <div class="sub">Montamos e configuramos seu CRM. Depois, a escola assume a operação.</div>
+
+        <div class="price">
+          <span class="cur">R$</span>
+          <span class="val">1.200</span>
+          <span class="per">1º mês</span>
+        </div>
+        <div class="price-note">Depois <b style="color:var(--ink)">R$ 800/mês</b> · manutenção da estrutura</div>
+
+        <ul class="feat">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)"/><path d="M7 12.5l3 3 7-7" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Implementação completa do CRM</b> sob medida para o fluxo da MHR.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)"/><path d="M7 12.5l3 3 7-7" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Configuração de funil e etapas de venda</b> — do primeiro contato até a matrícula.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)"/><path d="M7 12.5l3 3 7-7" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Treinamento da equipe</b> da escola para operar a ferramenta com autonomia.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)"/><path d="M7 12.5l3 3 7-7" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suporte e manutenção da estrutura nos meses seguintes.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)"/><path d="M7 12.5l3 3 7-7" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A operação do dia a dia fica por conta da escola.</span></li>
+        </ul>
+
+        <a class="cta" href="https://wa.me/353831843036?text=Ol%C3%A1%20High%20Media!%20Tenho%20interesse%20no%20*Plano%20Estrutura*%20(CRM%20%2B%20Assessoria%20de%20Vendas%20%E2%80%93%20R%24%201.200%20no%201%C2%BA%20m%C3%AAs%2C%20R%24%20800%2Fm%C3%AAs%20depois)%20para%20a%20MHR.%20Podemos%20conversar%3F" target="_blank" rel="noopener">Quero o Plano Estrutura →</a>
+      </div>
+    </div>
+
+    <!-- COMPARAÇÃO -->
+    <div class="compare reveal">
+      <div class="col">
+        <h4>Performance <span class="pill">High Media no comando</span></h4>
+        <p>Ideal para a escola que quer <b>crescer rápido sem se preocupar com a operação.</b> Nós atraímos, organizamos e vendemos junto com você — você foca em ensinar música.</p>
+      </div>
+      <div class="col">
+        <h4>Estrutura <span class="pill">MHR no comando</span></h4>
+        <p>Ideal para a escola que já tem equipe e quer <b>autonomia.</b> Entregamos a estrutura pronta e treinada — depois disso, o controle é todo seu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="sec">
+    <div class="sec-label reveal">Como começamos</div>
+    <h2 class="reveal">Do alinhamento aos primeiros leads em <span class="em">poucos dias.</span></h2>
+    <div class="steps">
+      <div class="step reveal"><span class="n">Passo 01</span><h4>Diagnóstico</h4><p>Entendemos as três unidades, o público e o ticket das aulas.</p></div>
+      <div class="step reveal"><span class="n">Passo 02</span><h4>Estrutura</h4><p>Montamos o CRM e o funil, e preparamos as campanhas.</p></div>
+      <div class="step reveal"><span class="n">Passo 03</span><h4>Captação</h4><p>Tráfego no ar atraindo interessados das regiões certas.</p></div>
+      <div class="step reveal"><span class="n">Passo 04</span><h4>Conversão</h4><p>Acompanhamento dos leads até a aula experimental e matrícula.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final reveal" id="contato">
+    <h2>Vamos transformar interesse em <span class="em">matrícula?</span></h2>
+    <p>Escolha o plano que faz sentido para o momento da MHR. A gente cuida do resto — e os primeiros leads já podem chegar essa semana.</p>
+    <a class="btn-main" href="https://wa.me/353831843036?text=Ol%C3%A1%20High%20Media!%20Vi%20a%20proposta%20de%20marketing%20e%20vendas%20para%20a%20MHR%20e%20gostaria%20de%20conversar%20sobre%20os%20planos." target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 01-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+      Falar com a High Media no WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    <div class="gradline"></div>
+    Proposta elaborada por <b>High Media</b> · Performance &amp; Vendas para a <b>MHR Escola de Música</b> · 2026<br>
+    Valores e escopo válidos para a apresentação corrente. Sujeitos a ajuste conforme o plano escolhido.
+  </footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i%4)*70 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
